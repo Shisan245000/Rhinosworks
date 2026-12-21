@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e161e">
+<title>Rhinosworks · 三维模型在线审阅</title>
+<meta name="description" content="在线查看太古主钢架与装饰联合模型，点选 891 个构件，进行剖切、测量和圈注。三分钟实录演示网页会审与 Rhino 整改、回复和复核。">
+<meta property="og:title" content="Rhinosworks · 三维模型在线审阅">
+<meta property="og:description" content="打开太古主钢架与装饰联合模型，或观看 Rhino 与网页双向会审实录。">
+<meta property="og:image" content="https://shisan245000.github.io/Rhinosworks/preview.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js?v=showcase-1"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path fill="currentColor" stroke="none" d="M10 8v8l6-4z"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M6 18 19 5M7 5h12v12"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-3 0-7 0-10 2v15"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="#model" aria-label="Rhinosworks 模型体验"><img src="mark.svg" width="38" height="38" alt="">Rhinosworks<small>v1.13.1</small></a>
+  <nav aria-label="体验方式">
+    <a id="show-demo" href="#model" aria-current="page"><svg><use href="#box"/></svg>交互模型</a>
+    <a id="show-film" href="#video"><svg><use href="#play"/></svg>演示视频</a>
+  </nav>
+  <div class="links">
+    <a href="guide.html" target="_blank" rel="noopener" aria-label="图文手册" title="图文手册"><svg><use href="#book"/></svg><span>手册</span></a>
+    <a href="https://github.com/Shisan245000/Rhinosworks/blob/main/LICENSE.md" target="_blank" rel="noopener" aria-label="软件授权许可协议" title="个人学习和非商业使用免费。商用、二次分发和分享含查看器的 HTML 须事先取得书面授权。">许可</a>
+    <a href="https://github.com/Shisan245000/Rhinosworks" target="_blank" rel="noopener" aria-label="GitHub 项目展示" title="GitHub 项目展示">GitHub<svg class="arrow"><use href="#open"/></svg></a>
+    <a class="get" href="https://github.com/Shisan245000/Rhinosworks/releases/latest" target="_blank" rel="noopener" aria-label="下载安装包" title="下载 Rhino 7 插件和 Windows 桌面版"><svg><use href="#download"/></svg><span>下载软件</span></a>
+  </div>
+</header>
+<main>
+  <section id="demo" aria-label="太古双专业联合审阅">
+    <iframe id="model" title="太古主钢架与装饰联合审阅模型" allowfullscreen></iframe>
+    <div id="cover">
+      <div>
+        <img src="mark.svg" width="60" height="60" alt="">
+        <h1>太古 · 双专业联合审阅</h1>
+        <p>主钢架与装饰　 /　 891 个构件　 /　 21.0 MiB</p>
+        <div class="track"></div>
+        <p id="feedback" role="status">正在加载交互模型…</p>
+        <a id="direct" href="demo/Rhinosworks-多专业轻量化模型测试文件.html" target="_blank" rel="noopener">独立打开模型 <svg><use href="#open"/></svg></a>
+        <noscript><p>请启用 JavaScript，或点击上方链接单独打开模型。</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section id="movie" hidden aria-label="软件演示视频">
+    <div class="cinema">
+      <div class="intro">
+        <div><h1>Rhino 与网页双向会审</h1><p>提出问题、定位整改、回复同步、复核回写　·　03:00　·　1080p</p></div>
+        <a id="mp4" href="demo/Rhinosworks-轻量化软件演示视频.mp4" download><svg><use href="#download"/></svg>下载视频</a>
+      </div>
+      <video controls playsinline preload="none" aria-label="Rhinosworks 轻量化软件演示" poster="preview.png"></video>
+      <p id="video-error" hidden>当前浏览器无法在线播放，请下载视频后在本机观看。</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

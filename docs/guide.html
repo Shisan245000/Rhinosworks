@@ -1,0 +1,712 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhinosworks · 操作手册 1.13.1</title>
+<style>*{box-sizing:border-box}body{font:16px/1.8 system-ui,Microsoft YaHei,sans-serif;color:#213348;margin:0;background:#fff}html{scroll-padding-top:82px}a{color:#09688b;text-underline-offset:4px}header{height:60px;background:#142230;color:#fff;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:3;padding:0 max(20px,calc((100% - 1360px)/2))}header b{font-size:19px;letter-spacing:.01em}header span{color:#b5ccda;font-size:14px}button{cursor:pointer;color:inherit;font:inherit;border:1px solid #7293aa;background:transparent;border-radius:5px;padding:4px 12px;font-size:14px}#print{margin-left:auto}#toggle{display:none}main{max-width:1400px;display:grid;grid-template-columns:286px minmax(0,1fr);margin:auto}nav{position:sticky;top:60px;height:calc(100vh - 60px);padding:24px 18px 70px;overflow:auto;border-right:1px solid #d9e3eb;background:#f6f9fb}nav a{display:block;text-decoration:none;color:#254054;padding:5px 9px;line-height:1.55;border-left:3px solid transparent}nav a:hover{background:#e3f0f6}nav a.current{background:#d9eef8;border-left-color:#007aa5;color:#00496d}.level2{font-size:15px;font-weight:700;margin-top:10px}.level3{font-size:14px;padding-left:25px;color:#456074}article{min-width:0;padding:46px clamp(20px,5vw,80px) 100px;max-width:1100px}h1,h2,h3{line-height:1.38;letter-spacing:-.02em;color:#122d44}h1{font-size:clamp(28px,3vw,42px);margin:4px 0 15px}h2{margin:64px 0 24px;border-top:2px solid #173f5a;padding-top:18px;font-size:26px}h3{margin:36px 0 12px;font-size:20px;color:#0b6688}li{margin:.55em 0}p,li,td{overflow-wrap:anywhere}ul,ol{padding-left:1.5em}li::marker{font-weight:700;color:#157596}code{font:.91em/1.7 Consolas,monospace;background:#edf2f6;padding:2px 4px}img{display:block;width:100%;border-radius:6px;cursor:zoom-in}p:has(img){margin:24px 0 6px}p:has(>em:only-child){margin:4px 0 20px;border-left:3px solid #81b8cd;color:#425e71;padding:3px 12px;font-size:14px}em{font-style:normal}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}td,th{border-bottom:1px solid #cfdee8;text-align:left;padding:11px 12px;min-width:106px;vertical-align:top}th{color:#173951;background:#e8f2f7}tr:nth-child(2n){background:#f8fafc}dialog{background:#142230;color:#fff;max-width:98vw;max-height:98vh;padding:10px;border:0}dialog img{max-height:86vh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#081424dc}dialog p{margin:.2em 0;font-size:14px}.meta{color:#00769b;font-weight:600;font-size:14px}@media(max-width:900px){#toggle{display:block}header span{display:none}header{gap:10px}header b{font-size:16px}main{display:block}nav{display:none;position:fixed;left:0;width:min(90vw,310px);z-index:2;box-shadow:5px 0 24px #13324d26}nav.open{display:block}article{padding-top:26px}h2{margin-top:40px;font-size:23px}table{font-size:14px}}@media print{header,nav,dialog{display:none!important}main{display:block}article{padding:0}body{font-size:11pt}h2{break-before:page;margin-top:8pt}h3,h2,p:has(img){break-after:avoid}img{max-height:135mm;object-fit:contain}tr,img{break-inside:avoid}.table{overflow:visible}td,th{font-size:10pt;min-width:0}a{text-decoration:none;color:inherit}}
+</style>
+<header><button id="toggle">目录</button><b>Rhinosworks</b><span>操作手册　v1.13.1</span><button id="print">打印 / PDF</button></header>
+<main><nav aria-label="操作目录"><a class="level2" href="#s1-0">先按工作任务选择入口</a><a class="level2" href="#s2-0">01 安装与启动</a><a class="level3" href="#s2-1">安装、修复和接收文件</a><a class="level2" href="#s3-0">02 模型发布与导入</a><a class="level3" href="#s3-1">Rhino 工具栏的发布与同步入口</a><a class="level3" href="#s3-2">从 Rhino 7 导出选定物件</a><a class="level3" href="#s3-3">从桌面或已有 HTML 追加文件</a><a class="level2" href="#s4-0">03 多专业合并</a><a class="level3" href="#s4-1">核对钢架与装饰构件的位置</a><a class="level2" href="#s5-0">04 模型树与属性</a><a class="level3" href="#s5-1">找到目标构件并查看来源</a><a class="level2" href="#s6-0">05 视图与显示</a><a class="level3" href="#s6-1">转动模型、调整显示与截图</a><a class="level2" href="#s7-0">06 剖切与测量</a><a class="level3" href="#s7-1">剖开遮挡区域</a><a class="level3" href="#s7-2">用剖切盒控制审阅深度</a><a class="level3" href="#s7-3">量取尺寸</a><a class="level3" href="#s7-4">查询坐标、标高与北向</a><a class="level2" href="#s8-0">07 同名文件版本比较</a><a class="level3" href="#s8-1">先看「比较模型」能否点击</a><a class="level3" href="#s8-2">找出同一钢梁模型的设计变更</a><a class="level3" href="#s8-3">构件看起来相同时如何复核</a><a class="level2" href="#s9-0">08 批注与视点</a><a class="level3" href="#s9-1">在一个视点里标出多处问题</a><a class="level3" href="#s9-2">在原视点上追加、删除和修改</a><a class="level3" href="#s9-3">快速补充单处文字</a><a class="level3" href="#s9-4">视点名称</a><a class="level3" href="#s9-5">用新版继续审阅旧文件</a><a class="level2" href="#s10-0">09 保存与交付</a><a class="level3" href="#s10-1">发送包含模型和批注的 HTML</a><a class="level3" href="#s10-2">控制 HTML 大小并检查交付内容</a><a class="level3" href="#s10-3">单独交换意见或视点</a><a class="level2" href="#s11-0">10 多人离线会审</a><a class="level3" href="#s11-1">主持人编排导览</a><a class="level3" href="#s11-2">审阅人反馈</a><a class="level3" href="#s11-3">主持人汇总和跟踪</a><a class="level2" href="#s12-0">11 坐标检查与专业更新</a><a class="level3" href="#s12-1">检查模型坐标</a><a class="level3" href="#s12-2">只更新一个专业</a><a class="level3" href="#s12-3">按问题复核</a><a class="level2" href="#s13-0">12 Rhino 一键同步与审阅定位</a><a class="level3" href="#s13-1">第一次连接</a><a class="level3" href="#s13-2">日常修改</a><a class="level3" href="#s13-3">把网页批注和视点带回 Rhino</a><a class="level2" href="#s14-0">13 模型核查与会审组合</a><a class="level3" href="#s14-1">查看节点周边</a><a class="level3" href="#s14-2">保存专业组合并回看</a><a class="level3" href="#s14-3">楼层平面与同坐标底图</a><a class="level3" href="#s14-4">构件清单与属性反查</a><a class="level3" href="#s14-5">两构件表面净距</a><a class="level2" href="#s15-0">14 从 IFC 开始审阅</a><a class="level3" href="#s15-1">14.1 打开建筑专业的 IFC 文件</a><a class="level3" href="#s15-2">14.2 确认属性、尺度和构件身份</a><a class="level2" href="#s16-0">15 使用 BCF 与其他工具交换问题</a><a class="level3" href="#s16-1">15.1 导入、预览与定位</a><a class="level3" href="#s16-2">15.2 回复并送回问题包</a><a class="level2" href="#s17-0">16 复核跨版本工程量</a><a class="level3" href="#s17-1">16.1 建立原版与候选版</a><a class="level3" href="#s17-2">16.2 确认基线并检查第三版</a><a class="level2" href="#s18-0">常见问题</a></nav><article><div class="meta">WINDOWS　 /　 RHINO 7　 /　离线审阅</div><h1>Rhinosworks 操作手册</h1>
+<p>16 章 · 44 张操作图　点击图片可放大，按 Esc 返回。</p>
+<p><strong>适用版本 v1.13.1 · Windows 桌面端与 Rhino 7 插件</strong></p>
+<blockquote>
+<p><strong><a href="https://github.com/Shisan245000/Rhinosworks/blob/main/LICENSE.md">软件授权许可协议</a></strong>　允许个人学习和非商业使用。商用、二次分发和分享含查看器的 HTML 均须事先取得书面授权，包括免费转发和内网共享。</p>
+</blockquote>
+<p>Rhinosworks 用于将三维模型发布为可交互的单文件 HTML。设计人员可以从 Rhino 选取构件导出，也可以在桌面端合并多个专业的模型。收到文件的人用浏览器打开 HTML，就能旋转模型、查询构件、剖切测量、添加批注和比较版本，无需安装 Rhino。</p>
+<h2 id="s1-0">先按工作任务选择入口</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>你要做什么</th>
+<th>建议顺序</th>
+<th>完成标志</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>设计师向业主提交模型</td>
+<td>01 安装 → 02 发布 → 03 合并 → 09 交付</td>
+<td>在另一浏览器离线打开，模型和约定的审阅记录均齐全</td>
+</tr>
+<tr>
+<td>业主检查楼梯净空</td>
+<td>04 查构件 → 06 局部剖切 → 13 净距 → 08 圈注</td>
+<td>保留有问题的相机、剖切范围和文字</td>
+</tr>
+<tr>
+<td>设计院组织多专业会审</td>
+<td>10 汇总意见 → 11 更新专业 → 12 定位源模型</td>
+<td>原问题定位到正确的专业和版次</td>
+</tr>
+<tr>
+<td>核对第三方提交的楼板</td>
+<td>14 导入 IFC → 15 交换问题 → 16 核查工程量</td>
+<td>原件可以追溯，差额经人工确认</td>
+</tr>
+</tbody></table></div>
+<p>操作图来自对应功能的实测界面。早期截图中的版本号或面板顺序可能有差异，请按按钮文字定位。带三块板的演练使用合成测试数据，能在配套练习包中重复操作。</p>
+<p><strong>快速选择</strong>　把钢架和装饰放在一起看，用「文件 → 添加模型…」。核对钢架修改前后的差异，用「版本管理 → 添加版本…」，选择另一个文件夹中的同名文件。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能分类</th>
+<th>适用场景</th>
+<th>主要入口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 安装与启动</td>
+<td>首次安装、打开空白页、离线看图</td>
+<td>桌面图标或收到的 HTML</td>
+</tr>
+<tr>
+<td>02 模型发布与导入</td>
+<td>从 Rhino 导出选中物件，或读取本地模型</td>
+<td>Rhino 发布图标、添加模型</td>
+</tr>
+<tr>
+<td>03 多专业合并</td>
+<td>将不同专业放到同一坐标系下核对</td>
+<td>文件 → 添加模型…</td>
+</tr>
+<tr>
+<td>04 模型树与属性</td>
+<td>按文件和图层定位构件，查看编号、类型和尺寸</td>
+<td>左侧模型树、右侧属性</td>
+</tr>
+<tr>
+<td>05 视图与显示</td>
+<td>切换视角、调整颜色和画质、截图</td>
+<td>右上角视图、视图立方体</td>
+</tr>
+<tr>
+<td>06 剖切与测量</td>
+<td>查询坐标和标高、定位原点、设置正北、剖切与量测</td>
+<td>剖切工具、测量工具</td>
+</tr>
+<tr>
+<td>07 版本比较</td>
+<td>对比同名模型的两版，定位新增、删除和修改</td>
+<td>版本管理 → 比较模型</td>
+</tr>
+<tr>
+<td>08 批注与视点</td>
+<td>记录问题、标出位置、返回审阅视角</td>
+<td>审阅标记、右上角审阅</td>
+</tr>
+<tr>
+<td>09 保存与交付</td>
+<td>发送模型网页，或单独交换审阅记录</td>
+<td>合并另存 HTML、审阅文件</td>
+</tr>
+<tr>
+<td>10 多人离线会审</td>
+<td>编排路线、收集反馈、处理冲突、打印待办</td>
+<td>发布检查与导览、问题清单</td>
+</tr>
+<tr>
+<td>11 专业模型协调</td>
+<td>对齐、更新、按问题复核</td>
+<td>文件 → 坐标对齐与专业更新</td>
+</tr>
+<tr>
+<td>12 本机联动</td>
+<td>同步局部修改、导入注解或命名视图</td>
+<td>双箭头图标、Rhino 实时联动</td>
+</tr>
+<tr>
+<td>13 模型核查</td>
+<td>局部剖切、保存组合、楼层定位、清单和净距</td>
+<td>审阅标记 → 模型核查与会审组合</td>
+</tr>
+<tr>
+<td>14 IFC 导入</td>
+<td>核对楼层、类型、编号和数量属性</td>
+<td>桌面端 → 添加模型</td>
+</tr>
+<tr>
+<td>15 BCF 交换</td>
+<td>与其他审阅工具交换问题和相机</td>
+<td>审阅文件 → 导入并预览 / 导出 BCF 2.1</td>
+</tr>
+<tr>
+<td>16 跨版工程量</td>
+<td>对照数量、确认基线、导出差额</td>
+<td>模型核查 → 构件清单 → 跨版差额</td>
+</tr>
+</tbody></table></div>
+<h2 id="s2-0">01 安装与启动</h2>
+<h3 id="s2-1">安装、修复和接收文件</h3>
+<ul>
+<li><strong>制作模型文件</strong>　桌面程序和插件共用安装包，需要 64 位 Windows 和 .NET Framework 4.8。没有 Rhino 也能安装桌面端。若已安装 Rhino 7，请保存工作并关闭 Rhino。双击 <code>Rhinosworks-v1.13.1-Rhino7-Setup.exe</code>，点击「安装」或「修复并安装」。安装程序自动查找 Rhino 7，并创建桌面快捷方式。检测到 Rhino 7 时，重新启动 Rhino 即可使用工具栏。后装 Rhino 时请再运行一次「修复并安装」。</li>
+<li><strong>接收和审阅</strong>　用 Chrome 或 Edge 打开收到的 HTML，可离线查看。打开已有网页和读取 3DM 均可在浏览器内完成。追加 IFC、SKP 或 STEP 需要本机转换器。</li>
+</ul>
+<p><img src="rhinosworks-guide/blank-113.png" alt="桌面端启动页，中央可拖入模型，右上角可添加文件"></p>
+<p><em>图 1　双击桌面图标后，浏览器显示空白页。点击「选择模型文件」、按 <code>Ctrl+O</code> 或直接拖入文件即可开始。</em></p>
+<h2 id="s3-0">02 模型发布与导入</h2>
+<h3 id="s3-1">Rhino 工具栏的发布与同步入口</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>工具栏图标</th>
+<th>左键单击</th>
+<th>右键单击</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="rhinosworks-guide/toolbar.png" alt="Rhinosworks 工具栏图标"></td>
+<td>发布选中的物件，命令为 <code>RhinosworksPublish</code></td>
+<td>打开多专业合并页，命令为 <code>RhinosworksMerge</code></td>
+</tr>
+<tr>
+<td><img src="rhinosworks-guide/toolbar-sync.png" alt="同步图标"></td>
+<td>同步修改，命令为 <code>RhinosworksSync</code></td>
+<td>审阅定位与导入，命令为 <code>RhinosworksLocate</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="s3-2">从 Rhino 7 导出选定物件</h3>
+<ol>
+<li>打开模型，点击 Rhinosworks 发布图标，或在命令行输入 <code>RhinosworksPublish</code>。</li>
+<li>选择需要交付的物件，按回车或单击右键确认。也可以先选中物件，再启动命令。</li>
+<li>选择输出文件夹。软件按 Rhino 文档名生成 HTML，遇到同名文件自动编号。</li>
+<li>完成后核对构件数、文件路径和跳过提示。选择打开网页可继续编排导览，也可稍后双击 HTML 查看。取得书面授权后可按授权范围发送 HTML，可在本地保留同目录的 <code>.manifest.json</code> 校验清单。</li>
+</ol>
+<p>插件支持网格、曲面、多重曲面、挤出体和图块。直接选中图块即可发布，无需炸开。嵌套图块、重复放置、旋转、镜像和非等比缩放均按放置后的坐标导出。原模型和块定义保持不变。</p>
+<p>在模型树中按「文件 → 放置图层 → 构件」查找。点选构件可查看图块路径、块定义、定义图层、颜色、用户文本和可计算的面积与体积。只平移的副本复用几何，各自可独立选择。</p>
+<p>图块内的曲线按折线显示，点按点标记显示。独立曲线和点不能单独选取发布。隐藏成员、未加载的外部块定义和不支持的对象（如标注）会跳过，导出后请查看 Rhino 命令行的统计。若没有可见构件，请检查图层及外部引用。</p>
+<h3 id="s3-3">从桌面或已有 HTML 追加文件</h3>
+<p>在桌面空白页一次选择一个或多个文件。已打开新版 HTML 时，使用右上角「文件 → 添加模型…」，原模型会保留在当前视口中。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>文件格式</th>
+<th>读取方式与要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.html</code>、<code>.htm</code></td>
+<td>支持内嵌全部模型数据的 Rhinosworks 网页。普通网站页面和依赖外部模型文件的网页无法直接合并。</td>
+</tr>
+<tr>
+<td><code>.3dm</code></td>
+<td>浏览器在本机读取。曲面或细分曲面可能使用近似网格，可在「文件 → 查看读取详情」核对提示。</td>
+</tr>
+<tr>
+<td><code>.ifc</code></td>
+<td>v1.13.0 起由桌面端直接转换，无需安装 Rhino。分步操作见第 14 章。</td>
+</tr>
+<tr>
+<td><code>.skp</code>、<code>.step</code>、<code>.stp</code></td>
+<td>使用 1.12.3 及以上桌面端在本机转换，无需 Rhino。单个文件须小于 2 GiB，可处理规模还取决于网格复杂度与可用内存。</td>
+</tr>
+</tbody></table></div>
+<p>SKP 保留组件放置和基本颜色，STEP 保留装配中的网格和零件名称。转换结果用于审阅，纹理、背面独立材质、曲线、精确曲面和部分属性可能省略。请用「查看读取详情」核对对象，并抽查几个已知尺寸。若独立解析失败且本机有 Rhino 7，可按提示选择兼容导入。</p>
+<p>直接从本地 HTML 追加 SKP 或 STEP 时，点击「启动本机转换器」，允许浏览器打开 Rhinosworks。核对网页和 Windows 窗口的六位确认码一致后，再同意转换。转换完成后，模型会出现在当前视图中。</p>
+<h2 id="s4-0">03 多专业合并</h2>
+<h3 id="s4-1">核对钢架与装饰构件的位置</h3>
+<ol>
+<li>通过「文件 → 添加模型…」载入 <code>太古-主钢架.3dm</code> 和 <code>太古-装饰.3dm</code>。两份模型应使用相同的世界原点与坐标方向，Z 轴向上。软件会换算支持的长度单位，存在偏移时可在「坐标对齐与专业更新」中预览和校正，见第 11 节。</li>
+<li>在左侧按 <strong>文件名 → 图层 → 构件</strong> 展开模型树。点击「只看」单独检查一个专业，点击「恢复」返回先前的显示状态。</li>
+<li>同时显示两个专业，使用剖切和测量工具核对连接位置与间距。</li>
+<li>打开「文件」，核对列表后点击「合并另存 HTML」。只有一个文件时，按钮显示为「另存 HTML」。</li>
+</ol>
+<p>这两份文件名不同，只做多专业合并。「版本管理」不会把钢架和装饰分成旧版和新版，「比较模型」保持灰色。另存后重新打开，两个专业仍然独立显示。当前版本不提供自动碰撞检测或多人实时同步编辑。</p>
+<p><img src="rhinosworks-guide/assembly.png" alt="同一坐标系下的主钢架和装饰模型，左侧按两个 HTML 文件分组"></p>
+<p><em>图 2　也可以分别发布成 HTML 再合并。左侧主钢架有 273 个构件，装饰有 618 个。全部显示时，底栏列出「构件 891」。点击主钢架旁的「只看」，底栏改为「可见 273 / 891」。</em></p>
+<h2 id="s5-0">04 模型树与属性</h2>
+<h3 id="s5-1">找到目标构件并查看来源</h3>
+<ol>
+<li><strong>按层级查找</strong>　展开文件名，再展开图层。图层下列出构件，勾选框控制该分支的显隐。</li>
+<li><strong>按信息搜索</strong>　在模型树顶部输入文件名、图层名、构件名或属性内容。单击结果，在右侧查看来源和参数。不同格式能提供的属性可能不同。</li>
+<li><strong>定位和隔离</strong>　在视口左键点选或框选，按住 <code>Ctrl</code> 或 <code>Shift</code> 可多选。单击右侧「聚焦选中」放大局部。双击构件打开可见性菜单，可选择「隔离选中」「隐藏选中」或「显示全部」。</li>
+</ol>
+<p><img src="rhinosworks-guide/properties.png" alt="选择主钢架文件中 8mm 肋板图层的 Brep 31，右侧显示构件属性"></p>
+<p><em>图 3　从左侧「太古-主钢架.html → 深化 / 主钢架 / 8mm肋板」选中 Brep 31，右侧可查到构件编号，尺寸为 155 × 155 × 8 mm。</em></p>
+<h2 id="s6-0">05 视图与显示</h2>
+<h3 id="s6-1">转动模型、调整显示与截图</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>使用方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>旋转、平移、缩放</td>
+<td>按住鼠标右键拖动旋转，按住中键拖动平移，滚动滚轮缩放。</td>
+</tr>
+<tr>
+<td>切换视角</td>
+<td>点击右上角视图立方体的面、棱或角。需要返回整体视图时，使用「视图 → 复位视角」。</td>
+</tr>
+<tr>
+<td>检查形体</td>
+<td>使用「白模」统一颜色，选择「边线」辨认轮廓，或开启「半透明」查看遮挡关系。</td>
+</tr>
+<tr>
+<td>查看深色构件</td>
+<td>切换到「原色」。黑色增强默认开启，改善深色构件的明暗层次，同时保留原始颜色数据。</td>
+</tr>
+<tr>
+<td>查看模型统计</td>
+<td>在底栏查看构件数。隐藏或隔离后显示「可见数 / 总数」。宽屏还列出整个模型的三角面和材质数量。</td>
+</tr>
+<tr>
+<td>调整画质</td>
+<td>「均衡」会在旋转、缩放大模型时临时简化轮廓和高分屏绘制，停稳后自动恢复。卡顿时选「性能」，希望移动时保留轮廓可选「高质量」。</td>
+</tr>
+<tr>
+<td>截图</td>
+<td>点击右侧截图按钮，将当前画布导出为 PNG。</td>
+</tr>
+</tbody></table></div>
+<p><img src="rhinosworks-guide/display.png" alt="右上角视图菜单打开并选择白模，钢架与装饰统一为浅灰色"></p>
+<p><em>图 4　「白模」便于观察构件轮廓。需要按各专业原有颜色区分构件时，切回「原色」。</em></p>
+<h2 id="s7-0">06 剖切与测量</h2>
+<h3 id="s7-1">剖开遮挡区域</h3>
+<p>在「剖切工具」选择「剖X」「剖Y」或「剖Z」。拖动滑块调整位置，点击「反向」切换保留侧。选择「自定义」后点击模型表面，可按该面的法向建立剖切平面。选择「剖切盒」可只查看盒内部分，检查完毕后点击「清除剖切」。</p>
+<p><img src="rhinosworks-guide/clip.png" alt="沿 Z 轴剖开模型，蓝色平面标明剖切位置"></p>
+<p><em>图 5　选择「剖Z」并移动滑块，隐藏上部钢架后，可以检查平台和支撑的相对位置。</em></p>
+<h3 id="s7-2">用剖切盒控制审阅深度</h3>
+<p><strong>场景</strong>　审阅平台梁与梯段的连接。顶部钢梁挡住视线，希望保留下部结构并知道当前查看范围有多高。</p>
+<ol>
+<li>用右键转到能同时看见顶面和侧面的方向，展开左侧「剖切工具」，点击「剖切盒」。新建剖切盒会直接显示六个操作点。若只看见线框，单击一条边。</li>
+<li>按住顶面黄色操作点向下拖动。操作点变白，展示区左下角临时出现青色水平刻度尺。读数前的 <strong>Z</strong> 表示上下两个剖切面之间的高度，青色圆点随拖动移动。</li>
+<li>按住鼠标时按 <code>Esc</code> 可撤销本次拖动。直接松开鼠标会保留剖切范围，刻度尺、操作点和黄色高亮一并收起。单击蓝色盒边可以重新调整。点击「清除剖切」恢复完整模型。</li>
+<li>需要让同事看到同一范围时，在当前剖切状态下建立问题批注或圈注视点，按第 09 章附带审阅记录另存。</li>
+</ol>
+<p><img src="rhinosworks-guide/depth-meters.png" alt="拖动顶面白色操作点，左下角青色水平尺显示 Z 向深度 9.69 m"></p>
+<p><em>图 5a　上下两个剖切面相距 9.69 m。左端为 0.00，圆点表示当前深度。右端 15.00 是本次标尺的量程上限。</em></p>
+<p>标尺统一以米（m）显示，读数与主刻度保留两位小数。底部状态栏和其他测量工具继续使用模型单位。例如，9,690.298 mm 在标尺上显示为 9.69 m。显示时的四舍五入不会改变实际剖切位置。检查毫米级缝隙时，请使用下节的距离测量。检查平台梁底与踏步的净空，请使用第 13 章的构件表面净距。</p>
+<p><img src="rhinosworks-guide/depth-meters-finished.png" alt="松手后临时刻度尺消失，蓝色剖切盒仍然生效"></p>
+<p><em>图 5b　松手后继续旋转和检查模型。需要再次读数时，单击蓝色盒边，再按住对应面的操作点。</em></p>
+<h4>怎样确认当前量的是哪一个方向</h4>
+<p>以 Rhino 的 Z 向上模型为例，对照右上角工程坐标轴查看当前方向。拖动左右两面读 X，前后两面读 Y，顶底两面读 Z。视角改变后，以读数前的轴名为准。拖动同一轴的另一面时，读数仍为两面之间的正距离。</p>
+<p><img src="rhinosworks-guide/depth-meters-x.png" alt="拖动左右侧面时左下角显示 X 向深度"></p>
+<p><em>图 5c　拖动右侧面，读取 X 向宽度。</em></p>
+<p><img src="rhinosworks-guide/depth-meters-y.png" alt="同一视角拖动前后侧面时左下角显示 Y 向深度"></p>
+<p><em>图 5d　改拖前侧面，读取 Y 向进深。标尺留在左下角，只需核对轴名和数值。</em></p>
+<p><img src="rhinosworks-guide/depth-meters-near.png" alt="近距离检查钢架时左下角仍能看到透明背景的青色标尺"></p>
+<p><em>图 5e　局部放大后，标尺保持水平，透明背景没有边框。即使对侧盒边超出视野，仍可读出两面的完整间距。</em></p>
+<blockquote>
+<p><strong>已安装新版，旧网页仍在盒边显示刻度？</strong> 离线 HTML 内嵌了生成时的查看器。打开新版桌面空白页，通过「文件」导入旧 HTML，核对模型与审阅记录后另存新文件，保留原文件备查。</p>
+</blockquote>
+<h3 id="s7-3">量取尺寸</h3>
+<p><strong>测量工具</strong>可开启「顶点吸附」，便于选择网格顶点。按 <code>Esc</code> 可取消当前测量。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>测量类型</th>
+<th>取点方法</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>距离</td>
+<td>依次点选两点</td>
+<td>两点之间的直线距离</td>
+</tr>
+<tr>
+<td>角度</td>
+<td>依次选择第一条边的端点、角的顶点、第二条边的端点</td>
+<td>两条边的夹角</td>
+</tr>
+<tr>
+<td>高差</td>
+<td>选择至少两点后点击「完成」</td>
+<td>所选点中最高点与最低点的高度差</td>
+</tr>
+<tr>
+<td>面积</td>
+<td>沿边界依次选择至少三点后点击「完成」</td>
+<td>选区的水平投影面积</td>
+</tr>
+</tbody></table></div>
+<p><img src="rhinosworks-guide/measure.png" alt="钢梁两点测距，黄色线段连接两个取点，标签显示约 672 mm"></p>
+<p><em>图 6　点击「距」，依次选取两点。图中约 672 mm 是所选两点的直线距离。若要核对最小净距，还需确认取点是否在最近位置。</em></p>
+<p>测量以网页中的显示网格为依据。核对斜面实际面积、加工尺寸或精密节点时，请回到源模型复核。</p>
+<h3 id="s7-4">查询坐标、标高与北向</h3>
+<p>视图立方体旁的三色轴随视角转动。红色 X、绿色 Y、蓝色 Z 对应项目的三个正方向。Rhino 模型采用 Z 向上的右手坐标系。顶视图中，+X 向右，+Y 向上。这里约定 +Y 为项目北。</p>
+<ol>
+<li>展开「测量工具 → 坐标与标高」。将鼠标移至模型表面预览，点击或轻触固定测点。再次点选可换点，打开「顶点吸附」可捕捉网格顶点。按「复制」复制读数，按 Esc 或「退出」结束。</li>
+<li>在读数旁点击「设置」，或从测量区打开「北向与原点」。输入建筑 ±0.000 所对应的项目 Z，也可点「以当前测点为 ±0.000」。相对标高为测点 Z 减去该基准，再换算成米。</li>
+<li>已知项目坐标 Z = 0 处的实际高程时，才填写「Z = 0 的绝对标高（m）」。例如该处为 28.500 m，测点 Z 为 9,722.8734 mm，读数约为 38.223 m。未填时显示「未设置」。该数值只用于举例。</li>
+<li>按俯视图从项目北到正北的角度填写，顺时针为正。留空时不显示正北。点「应用设置」保留当前视角，点「正北朝上」同时切换俯视方向。点击立方体「顶」可回到项目北向上。</li>
+<li>在「查看原点」选择世界原点或专业文件，点击「定位原点」。视口同时容纳原点和模型。点击「返回原视角」结束。专业文件原点按该文件当前的对齐变换显示。</li>
+</ol>
+<p><img src="rhinosworks-guide/survey-point.png" alt="选中钢架表面和标高读数"></p>
+<p><em>图 6a　XYZ 使用项目长度单位。相对和绝对标高按米显示。图中的角度与高程为演示输入。</em></p>
+<p><img src="rhinosworks-guide/survey-settings.png" alt="设置正北角度、相对标高、绝对标高和查看专业原点"></p>
+<p><em>图 6b　修改基准后请另存 HTML。追加专业沿用当前项目的基准，设置不移动模型，也不修改源文件。</em></p>
+<h2 id="s8-0">07 同名文件版本比较</h2>
+<p><strong>只有文件名和扩展名均相同的文件才能比较。</strong> 文件夹可以不同，文件名忽略大小写。建议用文件夹区分日期或版次，保留源文件名。软件只在点击「比较模型」后计算差异。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>两份文件</th>
+<th>软件如何处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>初版\钢梁.html</code> 和 <code>修订版\钢梁.html</code></td>
+<td>可比较。模型树自动标为 <code>钢梁.html (1)</code> 和 <code>钢梁.html (2)</code>。</td>
+</tr>
+<tr>
+<td><code>钢梁.3dm</code> 和 <code>钢梁.html</code></td>
+<td>扩展名不同，只合并显示。</td>
+</tr>
+<tr>
+<td><code>钢梁.html</code> 和 <code>钢梁 (2).html</code></td>
+<td>文件名不同，只合并显示。Rhino 导出时若自动编号，可把两版的副本分别放入两个文件夹，改成相同文件名。</td>
+</tr>
+</tbody></table></div>
+<h3 id="s8-1">先看「比较模型」能否点击</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>不同名文件合并</th>
+<th>同名文件比较</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="rhinosworks-guide/merge-only.png" alt="没有同名文件时，新旧版均为空，比较按钮禁用"></td>
+<td><img src="rhinosworks-guide/pair.png" alt="钢梁的两版带有载入序号，比较按钮可用"></td>
+</tr>
+<tr>
+<td>「暂无同名文件」表示没有可比较的版本，仍可查看和保存合并模型。</td>
+<td>核对旧版和新版后，点击蓝色按钮开始比较。</td>
+</tr>
+</tbody></table></div>
+<h3 id="s8-2">找出同一钢梁模型的设计变更</h3>
+<ol>
+<li>打开 <code>初版\钢梁.html</code>，展开左侧「版本管理」，点击「添加版本…」载入 <code>修订版\钢梁.html</code>。如果两版已经在文件列表里，可直接选择。误选其他专业时，程序会提示文件名不匹配并保留当前模型。</li>
+<li>核对「旧版」和「新版」，点击「比较模型」。只有一对同名文件时，默认先载入的为旧版，后载入的为新版。括号内数字表示载入顺序，无法判断实际修订日期。选择另一份作为旧版即可交换比较方向。</li>
+<li>查看分类数量，点击分类按钮筛选，或点击变更清单中的一行定位对应构件。</li>
+<li>在「叠加」「只看变更」「旧版」「新版」之间切换。例如，选中一根标为「修改」的钢梁后，交替查看旧版和新版，核对梁端位置与截面尺寸。点击「退出比较」可恢复原来的颜色和显隐状态。</li>
+</ol>
+<p><img src="rhinosworks-guide/changes.png" alt="钢梁版本叠加图，红色删除、橙色修改、灰色未变、绿色新增"></p>
+<p><em>图 7　示例中每根钢梁由三个构件组成。左侧统计按构件计数，点击「修改 3」可以筛出橙色钢梁对应的三个构件。</em></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>叠加颜色</th>
+<th>分类</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>绿色</td>
+<td>新增</td>
+<td>仅在新版中找到</td>
+</tr>
+<tr>
+<td>红色</td>
+<td>删除</td>
+<td>仅在旧版中找到，叠加时仍可定位</td>
+</tr>
+<tr>
+<td>橙色</td>
+<td>修改</td>
+<td>已配对，属性或几何发生变化</td>
+</tr>
+<tr>
+<td>灰色</td>
+<td>未变</td>
+<td>已配对，未检测到变化</td>
+</tr>
+</tbody></table></div>
+<p>有多组同名文件或同一模型有三版以上时，先选「旧版」，「新版」只列出与它同名的其他文件。比较时暂时隐藏其余模型，退出后恢复原来的显示状态。</p>
+<p>两份同名文件选定后，默认按构件 ID 配对。如果重新导出后 ID 发生变化，且两版构件名稳定、唯一，可勾选「按唯一构件名匹配」。此选项只影响文件内部的构件配对。重名或缺名的构件无法可靠配对，会分别列入删除和新增。</p>
+<h3 id="s8-3">构件看起来相同时如何复核</h3>
+<ol>
+<li><strong>查看修改原因</strong>　默认比较位置、尺寸、形状，以及名称、图层、类型、颜色、透明度和可用的自定义属性。如果形状与位置都没变，只有属性发生变化，清单会标注「仅属性」并列出变化项。这些构件仍计入「修改」。</li>
+<li><strong>只查模型几何</strong>　勾选「仅比较位置、尺寸和形状」，再点击「比较模型」。此时已配对构件的纯属性变化计为「未变」。新增和删除仍取决于文件和构件匹配规则。</li>
+<li><strong>复核几何差异</strong>　位置容差为 <strong>0.5 毫米</strong>。软件会复核绘制顺序不同、同一平面重新划分三角形以及新旧压缩精度不同的情况。即使外形尺寸没变，内部开孔或局部凹陷仍可能是有效修改。</li>
+</ol>
+<p>网页依据导出的显示网格比较。如果两次导出的曲面精度差异很大，建议用相同的导出设置重新生成两版，并回到源模型确认。</p>
+<p>若要让同事复核同一组变更，请保留两版模型并点击「合并另存 HTML」。同事打开文件后，在「版本管理」中选定旧版和新版，再点击「比较模型」即可查看差异。</p>
+<h2 id="s9-0">08 批注与视点</h2>
+<p>假设需要同事复核钢梁与装饰板之间的净距，可以按以下步骤交付问题。</p>
+<ol>
+<li>聚焦连接节点，剖开遮挡区域，测量两构件之间的距离。</li>
+<li>展开左侧「审阅标记」，点击「点选批注」。在模型表面取点，选择「问题批注」，填写需要复核的内容并保存。取消或按 Esc 不会留下记录。</li>
+<li>仅说明位置时，在同一输入框中选择「文字标签」，填入文字并保存。新文字标签不进入问题清单。需要手绘范围时点击「圈注修订」，按住左键圈出关注区域。</li>
+<li>在「审阅视点」中点击记录，确认可以返回问题位置。使用「隐藏标签」可临时收起视口中的文字，保留审阅记录。</li>
+</ol>
+<p><img src="rhinosworks-guide/review.png" alt="钢架上的待解决批注与左侧审阅标记"></p>
+<p><em>图 8　视口中的「待解决」标签对应左侧的审阅记录。接收人可从列表定位需要复核的梁端。</em></p>
+<h3 id="s9-1">在一个视点里标出多处问题</h3>
+<p>同一视角能看到梁端和楼梯口时，可以分别标出节点与净距问题。</p>
+<ol>
+<li>调好视角，点「审阅标记 → 圈注修订」。绘制时视角锁定，侧栏暂时收起。</li>
+<li>按住左键圈出梁端，松开后输入“复核梁端节点”。无需逐笔保存，直接圈出楼梯口，再输入“复核扶手净距”。说明可以留空。</li>
+<li>用底部的「第 1 处」「第 2 处」切换位置，随时修改说明。按 Enter 结束当前输入，可继续绘制。点「撤销」会撤回上一次绘制或删除。</li>
+<li>点「完成并保存」，整组圈注生成一个视点。点「取消」或按 Esc 后，可选「继续绘制」或「放弃」。放弃整组不会留下视点。</li>
+</ol>
+<p><img src="rhinosworks-guide/stroke-create-128.png" alt="连续绘制两处圈注，底部可切换位置和说明"></p>
+<p><em>图 8a　圈线旁的编号和底部位置选择框对应。</em></p>
+<h3 id="s9-2">在原视点上追加、删除和修改</h3>
+<ol>
+<li>展开「审阅标记 → 审阅视点」，点选已保存的圈注视点，再点高亮的「编辑圈注」。顶部会显示原视点序号，画面恢复到原来的视角。</li>
+<li><strong>追加</strong>时直接在模型上拖动画线，松开后输入本处说明。</li>
+<li><strong>修改</strong>时点画面上的编号，或在底部选择「第几处」，再修改文字。留空只清除文字，圈线仍在。</li>
+<li><strong>删除</strong>时先选中要去掉的位置，点「删除此处」。这条圈线和它的说明会一起移除。误删可点「撤销」恢复。</li>
+<li>点「更新原视点」一次保存所有改动。原视点编号、分组、状态、镜头都保留。取消并选择「放弃」则保留修改前的整组圈注。</li>
+</ol>
+<p><img src="rhinosworks-guide/stroke-revise.png" alt="在原视角中编辑已有圈注"></p>
+<p><em>图 8b　顶部的数字是视点序号。画面中各圈线旁的数字是该视点内部的位置编号。</em></p>
+<p>清空最后一处后，点击更新会再次询问是否清空圈注。确认后原视点仍在，名称仅保留序号，随时可以重新补画。要在相同角度另存一组独立意见，点「新建圈注」。</p>
+<h3 id="s9-3">快速补充单处文字</h3>
+<p>打开「审阅视点」分组，点记录即可恢复原视角和整组圈注。直接点画面上的文字可修改说明。给空白圈线补字时，在「审阅标记」选择对应位置，点「补充说明」。清空文字会保留圈线。</p>
+<p>若要把文字放到具体的构件表面，先选择圈注位置，再点「点选批注」，在构件上取点并选择「圈注说明」。选择「问题批注」或「独立标签」会另外创建记录。</p>
+<p><img src="rhinosworks-guide/stroke-update.png" alt="更新后的三个位置和说明，另一个同角度的视点保留原样"></p>
+<p><em>图 8c　原视点标题随说明更新，列表中的另一个视点不受影响。</em></p>
+<h3 id="s9-4">视点名称</h3>
+<p>手动视点、测量、问题批注、文字标签和圈注在同一工作区共用一套序号。例如「1 · 复核梁端节点 / 复核扶手净距」。多处说明按绘制顺序排列，跳过留空的部分。都没有说明时只显示「1」。标题超过 24 个字符会显示省略号，悬停可查看完整名称，审阅记录也可展开阅读。手动保存的视点可点「重命名」填写说明。</p>
+<h3 id="s9-5">用新版继续审阅旧文件</h3>
+<p>在新版空白页中单独添加一份已附带审阅记录的旧 HTML。打开相应圈注视点后点「编辑圈注」。如果当前工作区已有本地记录，会优先读取这些记录。将多个文件合并时不会自动带入各文件的圈注。</p>
+<p>若批注只保存在原浏览器里，请先在原文件的「审阅文件」中导出审阅记录 JSON，再在新版的相同项目中导入并预览。保存新版 HTML 时，勾选「附带当前工作区的批注和视点」。原文件不会自动改写。</p>
+<h2 id="s10-0">09 保存与交付</h2>
+<h3 id="s10-1">发送包含模型和批注的 HTML</h3>
+<p>打开右上角「文件」，核对文件数量和名称。需要携带审阅成果时，勾选「附带当前工作区的批注和视点」，再点「合并另存 HTML」或「另存 HTML」。重新打开新文件，确认构件和批注都能找到后再发送。</p>
+<p><img src="rhinosworks-guide/save.png" alt="合并与另存面板，已勾选附带当前工作区的批注和视点"></p>
+<p><em>图 9　面板列出准备交付的两个文件。点击「移除」可从当前列表中排除某个文件，原文件保持不变。</em></p>
+<h3 id="s10-2">控制 HTML 大小并检查交付内容</h3>
+<ol>
+<li>点击右上角「文件」，核对列出的文件和版次。仅隐藏一个专业时，它的几何仍会随文件交付。确需排除某专业时，先在工作副本中移除，再另存。</li>
+<li>保持「无损压缩模型」勾选。软件逐个压缩模型，体积收益过小或超过处理上限时保留原数据。若对方需要把文件追加进旧版查看器，可取消该选项另存一份兼容副本。</li>
+<li>需要交付意见时勾选「附带当前工作区的批注和视点」。两项设置独立生效。压缩不提供加密或访问控制。</li>
+<li>在不同浏览器环境打开结果，核对左侧文件名、底栏构件数、代表性尺寸和一个视点。测试时可以断开网络。</li>
+</ol>
+<p><img src="rhinosworks-guide/compact-save.png" alt="另存面板中的模型列表、压缩和审阅记录选项"></p>
+<p><em>图 9a　太古钢架与装饰合并后应有两个文件、891 个构件。需要核查压缩效果时，另存两份文件，保持审阅记录选项一致。</em></p>
+<h3 id="s10-3">单独交换意见或视点</h3>
+<p>单独交换记录时，点击「审阅标记 → 审阅文件 → 导出审阅记录」，生成当前工作区的 JSON。接收人在相同项目内选择「导入并预览」。旧版 JSON 可选「替换导入」，替换前请导出当前记录。多人会审请用第 10 节的反馈文件。视点可在审阅视点列表的空白处或分组上单击右键，单独导入或导出。</p>
+<blockquote>
+<p><strong>外发前请检查文件列表。</strong> 隐藏图层、隔离构件或只看新版均只改变当前显示。另存的 HTML 仍包含列表中的全部模型。只交付新版时，请先移除旧版。只交付部分构件时，请在 Rhino 中选取对应物件重新发布。普通 HTML 未加密，外发前还应核对属性和批注内容。</p>
+</blockquote>
+<p>添加或移除文件会切换工作区。建议先确定模型范围，再集中审阅。已有批注和视点时，请在调整模型列表或关闭桌面浏览页前先保存成果。</p>
+<h2 id="s11-0">10 多人离线会审</h2>
+<p><strong>主持人先确定要交付的专业，再编排路线。</strong> 以钢架和装饰交界处的检修空间为例，先导入两个专业，在「文件 → 发布检查与导览」核对来源、大小、单位和属性。若只需钢架，请用「管理文件」移除装饰，重新检查后另存。</p>
+<p><img src="rhinosworks-guide/meeting-check.png" alt="发布检查显示两个来源，当前可见 273 个构件，实际交付 891 个"></p>
+<p><em>图 10　隐藏装饰后，文件仍包含钢架 273 个和装饰 618 个构件。旋转不流畅时可在这里切换低负载显示。</em></p>
+<h3 id="s11-1">主持人编排导览</h3>
+<ol>
+<li>调整视角、剖切和图层显隐，选中需要核对的构件。打开右上角「审阅 → 审阅导览」，点击「＋ 当前视角」。也可以选已有视点。旧视点若只记录了相机，需重新设置显隐和剖切后再添加。</li>
+<li>填写节点名称和一句具体任务，例如“核对梁端与装饰板之间的检修空间”。拖动节点序号或点击「上移」「下移」排序。第一项是起点。</li>
+<li>勾选「打开另存的 HTML 时自动开始导览」。点击「发布检查」，需要带上问题时另行勾选「附带批注与视点」，再点「确认另存 HTML」。导览任务会独立保存，清空节点才会移除路线。</li>
+<li><strong>主持人和审阅人都打开同一次另存的 HTML。</strong> 每次另存会审文件都会创建新批次，先收齐本轮反馈再发布下一批。分发含查看器的文件仍须事先取得书面授权。</li>
+</ol>
+<p><img src="rhinosworks-guide/meeting-edit.png" alt="从当前视角编排三处会审任务"></p>
+<p><em>图 11　按钢架布置、梁端连接、装饰收口三处组织审阅。</em></p>
+<h3 id="s11-2">审阅人反馈</h3>
+<p><strong>业主直接提意见</strong>　打开模型，可先点选一个或多个构件，再点顶栏「审阅 → ＋ 提意见」。只需填写问题说明就能保存。未选构件时记录当前观察位置。需要确认净高、收口或通行空间时，可在旁边转动、缩放模型。「放大模型」会暂时收起表单，「返回面板」或按 Esc 可回到刚才填写的位置。关闭前请确认已点击「保存问题」。</p>
+<p><img src="rhinosworks-guide/owner-review.png" alt="业主在模型旁提出净高复核要求"></p>
+<p><em>图 11a　模型和问题表单分开显示。窄屏设备上模型在上方，表单单独滚动。</em></p>
+<p>依次点击「下一处」。自行旋转后，用「回到本视角」返回。点击「无意见」只确认当前节点。需要整改时，选中相关构件后点「提意见」，填写说明即可保存。也可指定专业、负责人和期限。关闭窗口后，在同一工作区、同一节点重新填写时会尝试恢复草稿。共享设备上请用「放弃草稿」清除未提交内容。</p>
+<p><img src="rhinosworks-guide/meeting-tour.png" alt="导览第二处显示梁端连接的审阅任务和反馈操作"></p>
+<p><em>图 12　查看进度与确认进度分别记录。退出导览后仍可使用完整的浏览工具。</em></p>
+<p>打开「问题清单 → 详情与回复」补充处理记录，需复核时选「等待复核」。在详情中改为「已解决」时填写复核说明。点击「导出反馈」或「交换意见」，填写反馈人，选择「导出我的意见」。会审 JSON 默认不带缩略图或三维模型，仍含原始问题、文字、构件引用、视角和进度，请先核对内容。姓名由填写人提供。</p>
+<h3 id="s11-3">主持人汇总和跟踪</h3>
+<p>打开本轮会审 HTML，在「交换意见 → 导入并预览」选择 JSON。先核对反馈人、各节点回答和无法定位项，再逐项处理冲突，最后确认合并。不同的回复按记录标识分别保留。同一字段有分歧时可选「保留本地」或「使用来件」。原始反馈文件请单独留档，导览进度只在预览中显示。</p>
+<p><img src="rhinosworks-guide/meeting-conflict.png" alt="两位审阅者将同一个问题交给不同负责人，主持人选择冲突处理方式"></p>
+<p><em>图 13　确认前可以取消。若合并有误，先导出当前记录，再从「交换意见」恢复上次合并前的记录。恢复会覆盖之后的审阅和视点。</em></p>
+<p>在「问题清单」按专业、处理状态、负责人和截止日期筛选。点击「定位」返回视角，点「导出 CSV」整理台账，或用「打印版 HTML」查看含缩略图的清单，再用浏览器打印。Q 编号按当前会议列表排列，跨次核对应使用清单中的记录 ID。普通测量不进入问题清单。</p>
+<p><img src="rhinosworks-guide/meeting-issues.png" alt="筛选后十项问题中七项未解决"></p>
+<p><em>图 14　筛选结果决定导出范围。本例中两种清单各含 7 条记录。清单不含交互模型。</em></p>
+<p>浏览器存储仅保存在本机。切换浏览器、清除站点数据或在隐私窗口关闭页面前，请先导出反馈或另存带审阅的 HTML。确认可重开后再清理原工作区。</p>
+<h2 id="s12-0">11 坐标检查与专业更新</h2>
+<h3 id="s12-1">检查模型坐标</h3>
+<p>从「文件 → 坐标对齐与专业更新」选择来源，或者右键单击模型树中的文件名。先核对来源、单位和竖轴，展开「查看坐标范围」检查各轴的最小值和最大值。文件相距很远时，查看器会提示检查基点。请确认两方使用同一套控制点和坐标基准。本版支持 Z 轴朝上的项目，已有的坐标系和单位兼容性检查仍然生效。</p>
+<ul>
+<li><strong>已知偏移与转角</strong>　在项目单位下输入 X、Y、Z 偏移和转角。正角从 +X 向 +Y 转动，先绕 Z 轴旋转，再平移。输入的是相对源模型的绝对值。</li>
+<li><strong>已知两对平面点</strong>　展开「用两对平面点求解，第三点复核」。按同一顺序输入源点和目标点，均用项目单位。单击「计算偏移与转角」。第三对点只用于检查误差。两点距离不一致时，不会强行缩放模型。高程差请单独填 Z 偏移。</li>
+<li><strong>预览和撤销</strong>　单击「预览对齐」，在实际视口查看效果。用「返回调整」保留控制点并继续修改。用「取消预览」或按 Esc 回到原位。如果已放大模型，先按一次 Esc 返回面板。确认后可以撤销上次对齐，再次预览并确认。另存 HTML 后，新文件会保留变换。源 CAD 文件保持不变。</li>
+</ul>
+<p><img src="rhinosworks-guide/stage-align.png" alt="钢架文件的两对坐标和第三点复核"></p>
+<p><em>图 15　演示输入将源点 (0, 0)、(10, 0) 对应到 (100, 200)、(100, 210)，结果为逆时针 90°，第三点残差为零。仅用于验证计算。</em></p>
+<h3 id="s12-2">只更新一个专业</h3>
+<ol>
+<li>先备份原会审 HTML 与反馈。右键单击需要更新的文件，例如「太古-主钢架.3dm」，点击「更新此文件」。</li>
+<li>核对版次和构件数，从修订目录选择同名同扩展名的文件。新版继承专业配准。原版保留并隐藏，装饰等其他专业保持原有显隐。</li>
+<li>使用「对比前后版本」查看变化，退出比较返回会审视图。「查看历史版」可回看原模型。多次更新时，请从最新版继续操作。</li>
+<li>需要保留批注时，在「发布检查」中勾选附带批注与视点再另存。隐藏的旧版仍占用文件空间。若交付范围必须排除旧模型，请先留好内部会审档案，再移除相应文件或重新从 Rhino 发布。</li>
+</ol>
+<h3 id="s12-3">按问题复核</h3>
+<p>打开「问题清单 → 跨版复核」。按照稳定编号核对关联构件。设计人员可在同一面板内交替点击「定位原构件」和「定位新版」，查看同一专业各个版次的对应部位。此次切换不改变其他专业的显隐，退出复核时恢复原会审视图。只有唯一同名候选时，先查看、确认，再点「确认关联此版」。旧关联和人工确认记录会保留。出现重名、删除或标识失配时，界面会提示待重新定位。请重新选取构件并在详情中修改关联，复核后再决定是否关闭问题。</p>
+<p><img src="rhinosworks-guide/stage-moved.png" alt="原问题与另一版同一构件的中心位移对比"></p>
+<p><em>图 16　测试支座向 X 方向移动 7 毫米。界面给出位移和构件定位入口。</em></p>
+<p><img src="rhinosworks-guide/stage-revision.png" alt="钢架专业的未变构件与历史版本"></p>
+<p><em>图 17　同一钢架模型作为新版载入，关联问题显示未变。装饰仍只保留一份。</em></p>
+<h2 id="s13-0">12 Rhino 一键同步与审阅定位</h2>
+<h3 id="s13-1">第一次连接</h3>
+<ol>
+<li>保存 Rhino 源文档，用新版插件选取物件并发布。输出目录会生成同名 HTML、校验文件和本机联动文件 <code>.rwsync</code>。首次发布定义本次跟踪范围。旧版网页需先用新版插件发布一次。</li>
+<li>用本机 Edge 或 Chrome 打开 HTML，把同目录的 <code>.rwsync</code> 拖入网页。也可以在「文件 → Rhino 实时联动」点击「连接同步文件」，选择该文件并允许读取。出现「Rhino 已连接」后即可使用。浏览器若不支持持续读取，可选择「单次导入增量」。</li>
+<li>保持 Rhino 与网页打开。刷新、关闭网页或断开联动之后，请重新连接。切换模型列表或调整坐标前先断开。</li>
+</ol>
+<p><img src="rhinosworks-guide/stage-link.png" alt="Rhino 联动窗口和本地增量读取入口"></p>
+<p><em>图 18　选择本机联动文件。只读网页仍可在未连接时独立浏览。</em></p>
+<h3 id="s13-2">日常修改</h3>
+<ul>
+<li>在 Rhino 中移动、编辑、改名或删除原发布物件，点击<strong>双箭头同步图标</strong>，也可输入 <code>RhinosworksSync</code>。插件扫描原发布范围，仅对有变化的根物件重新生成网格。图块按最外层实例更新。</li>
+<li>新建、复制或删除重建的物件可能具有新编号。需发布的新增物件请在 Rhino 中选中，输入 <code>RhinosworksSyncAdd</code>。未选入的新增物件不会自动发布。</li>
+<li>网页读取最新序号并刷新场景。单独选中一个构件并从中心创建的问题会跟随同编号构件的中心。手动标注的其他位置、多构件意见以及历史相机视角保留。顶栏绿色按钮显示连接状态和变化数量，点击可断开联动。会审窗口、比较或模型加载操作结束后再应用同步。核对变化数量后，通过「文件 → 发布检查与导览」另存 HTML，保存为可离线重开的结果。<strong>原 HTML 不自动覆盖。</strong></li>
+<li>同一 Rhino 文档多次发布时，同步按钮指向最近一次成功建立联动的发布批次。源文档另存改名、路径或单位改变，或同步文件被移动、损坏时，请重新发布并连接。未保存的 Rhino 文档只在当前会话内识别。</li>
+</ul>
+<p><img src="rhinosworks-guide/stage-synced.png" alt="浏览器接收第二次增量，新增一个支座"></p>
+<p><em>图 19　浏览器显示同步序号及本次变化数。增量与基础模型一起另存，离线重开不依赖同步文件。</em></p>
+<p><strong>交付提醒</strong>　同步文件包含工程数据，仅供本机联动。增量另存包仍包含基础网格和累积变化。需要彻底排除已删除内容时，重新从 Rhino 按交付范围发布干净的 HTML。同步用于刷新当前模型，需要对比两个阶段时，请分别保留快照并按第 11 节更新。</p>
+<h3 id="s13-3">把网页批注和视点带回 Rhino</h3>
+<ol>
+<li>打开「问题清单 → Rhino 定位」，或在联动窗口选择「导出批注与视点」。选择目标文件，核对是否带缩略图，下载 <code>.rwreview</code>。每份最多 5,000 条、32 MiB。超限时取消缩略图或分批导出。关联多个专业的问题可按来源分别导出。</li>
+<li>回到对应的 Rhino 源文档，<strong>右键单击同步图标</strong>或运行 <code>RhinosworksLocate</code>，打开定位文件。在列表选择一条记录，核对说明、坐标与缩略图。</li>
+<li>不勾选写入选项时仅定位物件和视角。图块定位到最外层实例。需要保留审阅成果时，可选「在独立审阅图层创建注解点」或「保存为新的命名视图」，也可两项同时选择，确认后导入所选记录。</li>
+<li>导入后，注解点位于「Rhinosworks 审阅」图层，命名视图以 RW 开头，同名视图自动编号。可在 Rhino 中撤销这次命令，命名视图在 Rhino 空闲时恢复或移除。已被用户替换的视图不会被覆盖。原有构件几何和属性不参与写入。是否保存文档仍由你决定。</li>
+</ol>
+<p>直接导入的外部模型、无法匹配的源文档或已丢失的关联物件只能依据坐标、文字和可选截图人工核对。命名视图记录相机位置、朝向与投影，不包含网页的显隐、剖切盒和界面。</p>
+<h2 id="s14-0">13 模型核查与会审组合</h2>
+<p>从左侧「审阅标记 → 模型核查与会审组合」打开。需要对照原图时可以先在模型中选好构件。</p>
+<h3 id="s14-1">查看节点周边</h3>
+<p>选中一个或多个构件，右键点「查看周边」。也可以从「剖切工具」进入。软件用所选构件的实际包围盒向外扩展，默认每侧留 500 mm。点右下角「调整」更换余量，点「恢复原视图」或按 Esc 返回。余量只控制观察范围。若正拖动剖切盒，Esc 会先结束拖动或退出选中。</p>
+<p><img src="rhinosworks-guide/inspect-around.png" alt="钢构节点周边的局部剖切盒"></p>
+<p><em>图 13a　局部范围里保留其他可见专业，隐藏的对象仍保持隐藏。在此保存的圈注或问题视点记录当前剖切范围。</em></p>
+<h3 id="s14-2">保存专业组合并回看</h3>
+<p>打开「会审组合」，核对当前可见来源，输入本次会议名称，点「保存本次组合」。组合保存到视点列表。单专业更新后，点「回看组合」可以查看当时的专业版次、镜头、选中、显隐和剖切。返回时点「恢复原视图」。底部列出仍关联旧版构件的问题，点问题进入跨版本复核。</p>
+<p><img src="rhinosworks-guide/inspect-combination.png" alt="会审组合和可见来源"></p>
+<p><em>图 13b　组合引用已有文件。保留旧版几何，另存时勾选「附带当前工作区的批注和视点」。文件缺失、坐标或模型内容已变时，原组合可能无法重现。</em></p>
+<h3 id="s14-3">楼层平面与同坐标底图</h3>
+<ol>
+<li>进入「楼层平面」，填写楼层名、相对标高和切高，两个高度均使用米。相对标高采用「北向与原点」中的项目零点。切高初值 1.2 m，可以调整。</li>
+<li>平面按高度范围筛选与楼层相交的可见对象，矩形表示其平面范围。点「提取切面线」计算显示网格与上方水平面的交线。绿色为切面线，范围过大时请先隐藏无关专业。</li>
+<li>点平面中的位置，重叠时从候选列表选定构件，点「三维定位」。也可点「进入正交平面」在三维画面中水平剖切。点「保存楼层」可复用参数，同名时更新原设置。另存 HTML 会保留楼层设置。</li>
+<li>展开「叠加同坐标 DXF 底图」，选择不超过 8 MB 的文本 DXF，核对坐标原点和单位。黄色线条仅本次预览，不随 HTML 另存。支持直线、圆、圆弧、无弧段轻量多段线，未支持的图块、文字等会提示跳过数量。</li>
+</ol>
+<p><img src="rhinosworks-guide/inspect-floor.png" alt="楼层平面和 DXF 测试线叠加"></p>
+<p><em>图 13c　图中的黄色线是测试数据，仅用于演示。平面用于定位，正式尺寸请复核源模型和施工图。</em></p>
+<h3 id="s14-4">构件清单与属性反查</h3>
+<p>选择「当前选中」「可见对象」或「全部」，按文件、图层、材料、构件类型或楼层属性分组。输入名称、编号或属性文本过滤，点分组返回三维查看。可导出汇总和构件明细 CSV。查看「全部」时包括历史和隐藏构件，反查只选中其中可见的对象。</p>
+<p><img src="rhinosworks-guide/inspect-schedule.png" alt="双专业模型构件清单"></p>
+<p><em>图 13d　显示对象数与计价构件数可能不同。源面积、源体积及自定义数值按单位分别汇总，缺项单列。重复编号与不明单位须人工核对。底部的 16 位精度试算不改变模型精度和文件大小。</em></p>
+<h3 id="s14-5">两构件表面净距</h3>
+<p>先选中一个构件，再按 Ctrl 加选另一构件。进入「构件净距」，点击「计算最近点」。可选填目标净距和总误差，均以毫米计。未设置误差时仅报告网格距离。距离大于零时可点「在模型标出并保存测量」保留测量视点。</p>
+<p><img src="rhinosworks-guide/inspect-gap.png" alt="两构件的表面最近点和坐标"></p>
+<p><em>图 13e　计算使用所选对象的完整显示网格。即使处在剖切视图，盒外部分也会参与检查。表面接触、穿透、完整包容和开放面需人工复核。计算量超限会提示改用测距。</em></p>
+<p>会议问题清单的打印版附带平面定位示意。矩形为模型和关联构件的范围，圆圈为问题位置，图下列出工程坐标。</p>
+<h2 id="s15-0">14 从 IFC 开始审阅</h2>
+<h3 id="s15-1">14.1 打开建筑专业的 IFC 文件</h3>
+<p><strong>场景</strong>　设计院收到三层的楼板模型，审阅电脑未安装 Rhino。先安装桌面端，解压配套练习包，保留各版的目录结构。</p>
+<ol>
+<li>双击 Rhinosworks 桌面图标。点击「选择模型文件」或按 <code>Ctrl+O</code>，选择「01 初版」目录中的「楼板.ifc」。</li>
+<li>已经打开另一份本地 HTML 时，可从「文件 → 添加模型…」追加。浏览器若提示启动本机转换器，核对页面与系统窗口的确认码，确认一致后继续。</li>
+<li>等待读取结束。展开「楼板.ifc → L03 / IfcSlab」，应看到 Panel 1、Panel 2、Panel 3。若只收到别人发布的 HTML，直接打开即可，无需再安装 IFC 转换器。</li>
+</ol>
+<h3 id="s15-2">14.2 确认属性、尺度和构件身份</h3>
+<p><img src="rhinosworks-guide/ifc.png" alt="选择 L03 楼层的 Panel 1，核对右侧属性"></p>
+<p><em>图 14　左侧定位到楼层和构件，右侧核对 GlobalId、IfcSlab 类型和 Panel.NetArea。点击编号可复制。</em></p>
+<ul>
+<li>选择 Panel 1，预期尺寸为 1,000 × 2,400 × 120 mm，源属性 Panel.NetArea 为 2.4 m²。模型尺寸和原始工程量各有单位。</li>
+<li>核对另一专业的已知轴线交点和同层标高。模型错位时先做第 11 章的坐标检查，避免在错位模型上判断碰撞。</li>
+<li>版本匹配依赖稳定的 GlobalId。软件无法从没有可用几何的对象生成可选网格。IFC 属性集和数量集是否完整取决于源文件。本版直接读取 .ifc，压缩包先解压。</li>
+</ul>
+<h2 id="s16-0">15 使用 BCF 与其他工具交换问题</h2>
+<h3 id="s16-1">15.1 导入、预览与定位</h3>
+<p><strong>场景</strong>　结构专业提出“复核净距与梁底”，建筑专业希望直接回到提出问题时的视角。先打开对应的初版楼板，暂时不要同时加载另外两版。</p>
+<ol>
+<li>展开「审阅标记」，点击「审阅文件 → 导入并预览」，选择练习包里的「楼板复核.bcfzip」。也可选择 BCF 2.1 的 .bcf 压缩包。</li>
+<li>对照问题标题、已有记录、未匹配构件数和缺少相机的提示。同一问题有多个视点时，在下拉框中选取需要复核的一个。</li>
+<li>点「确认导入 BCF」。回到审阅视点，点选该问题，检查相机、被选中的 Panel 1 和水平剖切面。</li>
+<li>再次导入同一编号时默认保留本地记录。只有需要用来件替换同编号问题时才勾选更新。合并前会留一份本地备份，重要批注另行导出 JSON。</li>
+</ol>
+<p><img src="rhinosworks-guide/bcf.png" alt="BCF 导入预览显示问题数量与未匹配构件"></p>
+<p><em>图 15a　单独打开初版，预览应为 1 条问题、未匹配构件 0。若三个版次同时存在，同一编号可能对应多件对象。程序会列出未匹配数，请核对来源，避免选错。</em></p>
+<h3 id="s16-2">15.2 回复并送回问题包</h3>
+<ol>
+<li>打开「问题清单」，核对负责人和处理状态，补充复核意见。必要时更新原批注。建议保留最初的问题编号供对方追踪。</li>
+<li>打开「审阅文件」，核对问题条数并填写反馈人，点击「导出 BCF 2.1」。生成的文件不携带三维模型。</li>
+<li>在对方工具中先打开同坐标、同版次模型，再导入问题包。核对构件、相机方向、切面保留侧和回复内容。缺少相机的问题沿用当前视角。</li>
+</ol>
+<p><img src="rhinosworks-guide/exchange-single.png" alt="离线意见交换窗口中的 BCF 导出按钮、反馈人和导入入口"></p>
+<p><em>图 15b　BCF 适合交换问题、回复、正交或透视视点、可识别的构件和切面。无相机的问题仅交换问题记录。</em></p>
+<p><strong>交换范围</strong>　每条问题导入一个选定视点。支持单一剖切面或轴向六面剖切盒。BCF 2.1 导出的透视视场角限制为 45° 至 60°。不受支持的切面组合会提示。截图、附件、自由圈注笔迹、独立测量和全部视点分组不通过 BCF 传递。需要保留原生审阅细节时，请同时按第 09 章保存带审阅的 HTML 或导出审阅记录。</p>
+<h2 id="s17-0">16 复核跨版本工程量</h2>
+<h3 id="s17-1">16.1 建立原版与候选版</h3>
+<p><strong>场景</strong>　初版有三块楼板，每块净面积 2.4 m²。修订版将第三块调整为 2.1 m²，造价工程师需要确认改变了哪一块。</p>
+<ol>
+<li>打开「01 初版」中的楼板.ifc，再通过「文件 → 添加模型…」追加「02 修订」中的同名文件。若从版本管理更新专业，也可保留已有历史版。不同专业或扩展名不同的文件不会自动进入同名比较。</li>
+<li>展开「审阅标记 → 模型核查与会审组合 → 构件清单 → 跨版差额」。核对原版和候选版，文件名后的括号指载入顺序。</li>
+<li>在「对比属性」选择 Panel.NetArea。若选「按构件计数」，三块板仍是三块，件数差额为零，无法反映面积变化。</li>
+<li>查看变化列表，点击可见构件行定位。点击「导出差额 CSV」，核对来源编号、旧值、新值、单位和复核状态。</li>
+</ol>
+<p><img src="rhinosworks-guide/delta.png" alt="楼板清单显示原版 7.2 平方米、候选版 6.9 平方米和第三块楼板的差额"></p>
+<p><em>图 16　上方两个选择框决定比较方向。差额按候选版减原版计算。第三块板减少 0.3 m²，其他两块未变。</em></p>
+<h3 id="s17-2">16.2 确认基线并检查第三版</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th align="right">原版合计</th>
+<th align="right">候选合计</th>
+<th align="right">应显示差额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初版对修订版</td>
+<td align="right">7.2 m²</td>
+<td align="right">6.9 m²</td>
+<td align="right">−0.3 m²</td>
+</tr>
+<tr>
+<td>接受修订版后，追加「03 复核」</td>
+<td align="right">6.9 m²</td>
+<td align="right">7.1 m²</td>
+<td align="right">+0.2 m²</td>
+</tr>
+</tbody></table></div>
+<ol>
+<li>未完成复核前保留当前基线。核对无误后点击「接受候选基线」，再次确认。按第 09 章另存 HTML，保留同名来源与该属性的基线。</li>
+<li>再追加「03 复核」目录里的楼板.ifc。回到跨版差额选择同一属性，确认原版为第二次载入的文件，候选版为第三次。</li>
+<li>发现缺编号、重号、缺属性、单位不一致或仅在一侧出现的构件，先导出 CSV 排查。此时只汇总已配对项，不能接受候选基线。修正源数据后重新导入。</li>
+</ol>
+<p><strong>计量范围</strong>　差额使用两版来源中的完整对象集合，视口隐藏或剖切不影响比较。一个 IFC 实体因不同材质分成多段时，按同一文件内的实体归并一次。不同单位分开处理，不把缺项当零。这里核对的是源文件提供的属性，不能直接作为结算依据。</p>
+<h2 id="s18-0">常见问题</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>遇到的情况</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>旧网页只能导入 HTML，或找不到版本管理</td>
+<td>旧网页内嵌的是发布时的程序。把它拖到新版桌面快捷方式，或导入新版空白网页，再另存一份。需要保留的旧批注和视点请先单独导出。</td>
+</tr>
+<tr>
+<td>「比较模型」为灰色</td>
+<td>核对两份文件的完整名称和扩展名。若有多个版本，请先选择旧版和同名的新版。需要合并不同文件时，请用「文件 → 添加模型…」。</td>
+</tr>
+<tr>
+<td>升级后，旧网页仍将两个专业列为新旧版</td>
+<td>安装程序不会改写以前交付的 HTML。用新版空白页重新添加各专业的源文件，核对模型树后另存合并网页。</td>
+</tr>
+<tr>
+<td>追加后找不到新构件</td>
+<td>核对模型树和读取详情，退出比较或隔离，点击「显示全部」，清除剖切并复位视角。若位置仍异常，检查源文件的原点、方向和单位。</td>
+</tr>
+<tr>
+<td>SKP 或 STEP 无法读取</td>
+<td>确认桌面端为 1.12.3 或更高版本，检查模型版本、可见曲面和文件完整性。若浏览器拦截转换器，可将当前 HTML 拖到桌面 Rhinosworks 图标上，再追加文件。</td>
+</tr>
+<tr>
+<td>比较结果几乎全是新增和删除</td>
+<td>确认选择的是同一模型的前后两版，再核对构件 ID。若构件名唯一且稳定，可改用名称匹配。</td>
+</tr>
+<tr>
+<td>Rhino 工具栏未显示</td>
+<td>重启 Rhino 7，尝试运行 <code>RhinosworksPublish</code>。若命令也不可用，请关闭 Rhino 后重新运行安装包，选择「修复并安装」。</td>
+</tr>
+<tr>
+<td>需要卸载，或旧版卸载后仍有残留</td>
+<td>关闭 Rhino 7 和桌面浏览页，在 Windows「已安装的应用」中卸载「Rhinosworks for Rhino 7」。旧版缺少卸载入口时，重新运行安装包，选择「卸载 / 清理残留」。</td>
+</tr>
+</tbody></table></div>
+</article></main>
+<dialog aria-label="操作图放大"><img alt=""><p></p><button>关闭</button></dialog>
+<script>const nav=document.querySelector("nav"),dlg=document.querySelector("dialog");document.querySelector("#print").onclick=()=>print(),document.querySelector("#toggle").onclick=()=>nav.classList.toggle("open"),nav.onclick=()=>nav.classList.remove("open"),dlg.onclick=()=>dlg.close(),document.querySelectorAll("article img").forEach(e=>{e.tabIndex=0,e.title="放大查看",e.onclick=()=>{dlg.querySelector("img").src=e.src,dlg.querySelector("p").textContent=e.alt,dlg.showModal()},e.onkeydown=t=>{t.key==="Enter"&&e.click()}});const headings=[...document.querySelectorAll("article h2,article h3")];let active;function update(){const e=headings.findLast(o=>o.getBoundingClientRect().top<119)||headings[0];if(e===active)return;active=e,nav.querySelector(".current")?.classList.remove("current");const t=nav.querySelector('[href="#'+e.id+'"]');t.classList.add("current");const c=t.getBoundingClientRect();(c.top<70||c.bottom>innerHeight)&&(nav.scrollTop+=c.top-innerHeight/3)}window.addEventListener("scroll",update,{passive:!0}),update();
+</script></html>

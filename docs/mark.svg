@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="122" viewBox="0 0 122 122">
+<title>Rhinosworks</title>
+<defs>
+<linearGradient id="gDark" gradientUnits="userSpaceOnUse" x1="35" y1="0" x2="335" y2="0">
+<stop offset="0" stop-color="#FF3D57"/><stop offset=".25" stop-color="#FF5E8A"/><stop offset=".5" stop-color="#C084FC"/><stop offset=".75" stop-color="#22D3EE"/><stop offset="1" stop-color="#00E6B8"/>
+</linearGradient>
+</defs>
+<rect width="122" height="122" rx="27" fill="#0B1513"/>
+<rect x="1.5" y="1.5" width="119" height="119" rx="25.5" fill="none" stroke="#FFF" stroke-opacity=".09"/>
+<g id="markIcon" transform="translate(3.745 32.22) scale(.309493)" fill="none" stroke="url(#gDark)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M49 34 L105 34 A32 32 0 0 1 105 98 L40 98"/>
+<path d="M105 98 C118 110 138 152 160 152 C186 152 190 52 216 52 C242 52 246 152 272 152 C298 152 316 78 330 70"/>
+</g>
+</svg>
